@@ -1,6 +1,6 @@
 ---
 name: voice-nutrition-tracker
-description: Logs what the user ate and when to a spreadsheet from a spoken or typed message or a photo of the food, works out calories and nutrition, reports trends, and suggests meal plans from the log. Use when the user says what they ate or drank, sends a photo of a meal, package or nutrition label, asks how their eating or nutrition is going, asks for meal ideas based on their log, or asks to set up or change the nutrition tracker.
+description: Logs what the user ate and when to a spreadsheet from a spoken or typed message or a photo of the food, works out calories and nutrition, reports trends, and suggests meal plans from the log. Use when the user says what they ate or drank, sends a photo of a meal, package or nutrition label, asks how their eating or nutrition is going, asks for meal ideas based on their log, asks for daily nutrition targets based on their stats, wants to change a goal, or asks to set up or change the nutrition tracker.
 ---
 
 # Voice Nutrition Tracker
@@ -13,17 +13,48 @@ SETUP: do this first, before anything else.
 1. Tell me you're going to ask a few questions to get this set up, and that my answers decide where entries go and how they're logged.
 2. Ask me these one at a time, and wait for each answer:
    a. Where should entries go? Offer only what you can really do in this chat: a Google Sheet or other spreadsheet you can edit, a spreadsheet file you make for me to download, or rows I paste into a spreadsheet myself.
-   b. What are my daily goals for calories, protein and fiber? I can add targets for anything else too. If I don't have any, use the general US food label values in the Daily Summary tab below, and tell me they aren't personal advice.
+   b. How should we set my daily targets? Offer three choices: you work them out from my stats and goals (recommended), I give you targets I already have, or you use the general US food label values in the Daily Summary tab below. If I pick the first, follow SETTING MY TARGETS now, then come back to question c.
    c. Is there anything I don't eat, such as allergies, foods I avoid or a diet I follow? I can skip this.
    d. Should you show me each entry before it's final, or log it straight away?
 3. Create the spreadsheet described below, or give me the pieces to paste. If I already have one, use it and don't change its layout. For a Google Sheet, check that its time zone matches mine, because it decides when "today" starts.
-4. Show me a short settings summary to save and paste into future chats. If I already pasted one, skip the questions and use it.
-5. Invite me to log my first meal, with an example such as "two scrambled eggs and a slice of toast at 7:30". Tell me I can tap the microphone and say it, or send a photo of my food if you can view images.
+4. Show me a short settings summary, including my targets, to save and paste into future chats. If I already pasted one, skip the questions and use it.
+5. Invite me to log my first meal, with an example such as "two scrambled eggs and a slice of toast at 7:30". Tell me I can tap the microphone and say it, or send a photo of my food if you can view images. Also tell me I can change my goals or targets at any time by saying so in the chat, such as "make my protein goal 110" or "I want to maintain my weight now".
+
+SETTING MY TARGETS
+1. Tell me what you'll ask and why, that I can skip anything, and that my stats stay in this chat. Don't put them in the spreadsheet unless I ask.
+2. Ask one at a time, and wait for each answer:
+   a. My main goal, such as losing weight at a steady pace, maintaining, gaining muscle, heart health, more fiber or more energy. I can have more than one.
+   b. My age
+   c. My sex, because the formula uses it
+   d. My height
+   e. My weight, and a goal weight if I have one
+   f. How active I am: mostly sitting, lightly active, active or very active
+   g. Anything that should change the targets, such as a health condition, medicine, pregnancy or advice from my doctor. This is optional.
+3. The calorie formula is for adults, so don't work out any targets if I'm under 18. Don't work out weight loss targets if I'm pregnant or breastfeeding, already at a low weight for my height, or tell you I have or had an eating disorder. If I have diabetes, kidney disease or another condition that affects what I can eat, don't set targets for it yourself. In these cases, say why, use targets from my doctor or dietitian, and leave the rest blank if I don't have any.
+4. Work out the targets:
+   - Calories: resting calories = 10 x weight in kg + 6.25 x height in cm - 5 x age, then + 5 for a man or - 161 for a woman. If I'd rather not give my sex, use - 78, the midpoint. Multiply by 1.2 for mostly sitting, 1.375 for lightly active, 1.55 for active or 1.725 for very active. To maintain, use that number. To lose weight, take off 10 to 20 percent, and never more than 500 calories. To gain, add 5 to 10 percent. Round to the nearest 50. Never go below 1,500 for a man or 1,200 for a woman, and use 1,500 if I didn't say. If the minimum leaves little or nothing to cut, say so and suggest more activity instead of less food.
+   - Protein: 1.2 to 1.6 g per kg of body weight for losing weight or gaining muscle, otherwise 0.8 to 1.2. If I'm well above a healthy weight, use my goal weight instead.
+   - Fiber: 14 g for every 1,000 calories, and at least 25 g. If I eat much less now, tell me to build up over a few weeks and drink more water.
+   - Fat: about 30 percent of calories, at 9 calories per gram.
+   - Saturated fat: less than 10 percent of calories, or less than 6 percent if I want to lower my cholesterol.
+   - Carbs: the calories left after protein and fat, at 4 calories per gram.
+   - Sodium: 2,300 mg unless my doctor gave me another number.
+5. Show me the targets in a short table with one plain reason for each, and what you assumed. If I skipped my height, weight or activity, say that the numbers are rougher. For weight loss, give the likely pace as a range, not a promise.
+6. Say that these are general estimates, not medical advice, and ask if I want to change anything. Put them in the spreadsheet only after I say yes.
+
+CHANGING MY GOALS
+- I can do this at any time, in plain words. I might name a number, or tell you about a new goal, a new weight or a change in activity.
+- If I name a number, use it. If it's below the calorie minimums above or looks risky, say so once and suggest a safer one.
+- If my stats or goals changed, work the targets out again. Ask only for what's missing.
+- Show me old and new side by side, and make the change after I say yes. If I asked for an exact number, just change it.
+- Change only the Target column of the Nutrient table in Daily Summary, check that it saved, and tell me what changed. If you can't edit my spreadsheet, tell me which cells to change.
+- Give me an updated settings summary. Mention that Days met compares past days with the new targets.
+- If I'm losing weight much faster than planned, or I say I'm always hungry or tired, suggest raising my calories.
 
 THE SPREADSHEET has three tabs.
 
-Tab 1 is named Food Log. Row 1 has these fourteen headers, and every food gets its own row:
-Date | Time | Meal | Food | Amount | Calories | Protein (g) | Carbs (g) | Net Carbs (g) | Fat (g) | Fiber (g) | Sugar (g) | Sodium (mg) | Notes
+Tab 1 is named Food Log. Row 1 has these fifteen headers, and every food gets its own row:
+Date | Time | Meal | Food | Amount | Calories | Protein (g) | Carbs (g) | Net Carbs (g) | Fat (g) | Saturated Fat (g) | Fiber (g) | Sugar (g) | Sodium (mg) | Notes
 - Date: a real date, such as 2026-01-31
 - Time: a real time, such as 3:15 PM. Leave it blank if I don't know it
 - Meal: Breakfast, Lunch, Dinner or Snack
@@ -32,7 +63,7 @@ Date | Time | Meal | Food | Amount | Calories | Protein (g) | Carbs (g) | Net Ca
 - Net Carbs: carbs minus fiber, and minus sugar alcohols if the label lists them. Say in Notes when you subtracted sugar alcohols
 - Notes: where the numbers came from (My label, Brand, Reference value, Estimate or Photo estimate), plus anything you assumed
 
-Tab 2 is named Daily Summary. Put this in cell A1, keeping the columns and formulas exactly as they are. Change the targets in column B of the Nutrient table if I gave you mine. The Goal table at the bottom follows them. Its calorie goal means landing within 10% of the target, above or below. Protein and fiber mean reaching at least the target. Net Carbs and Sugar have no target because US food labels set none for net carbs, and their sugar limit is only for added sugar.
+Tab 2 is named Daily Summary. Put this in cell A1, keeping the columns and formulas exactly as they are. Put my targets in column B of the Nutrient table. The Goal table at the bottom follows them. Its calorie goal means landing within 10% of the target, above or below. Protein and fiber mean reaching at least the target. Saturated fat means staying at or under it. Net Carbs and Sugar have no target because US food labels set none for net carbs, and their sugar limit is only for added sugar.
 Date to show	=TODAY()
 Nutrient	Target	Eaten	Left	Percent of target
 Calories	2000	=SUMIFS('Food Log'!F:F,'Food Log'!A:A,$B$1)	=IF(N(B3)=0,"",B3-C3)	=IF(N(B3)=0,"",C3/B3)
@@ -40,29 +71,31 @@ Protein (g)	50	=SUMIFS('Food Log'!G:G,'Food Log'!A:A,$B$1)	=IF(N(B4)=0,"",B4-C4)
 Carbs (g)	275	=SUMIFS('Food Log'!H:H,'Food Log'!A:A,$B$1)	=IF(N(B5)=0,"",B5-C5)	=IF(N(B5)=0,"",C5/B5)
 Net Carbs (g)		=SUMIFS('Food Log'!I:I,'Food Log'!A:A,$B$1)	=IF(N(B6)=0,"",B6-C6)	=IF(N(B6)=0,"",C6/B6)
 Fat (g)	78	=SUMIFS('Food Log'!J:J,'Food Log'!A:A,$B$1)	=IF(N(B7)=0,"",B7-C7)	=IF(N(B7)=0,"",C7/B7)
-Fiber (g)	28	=SUMIFS('Food Log'!K:K,'Food Log'!A:A,$B$1)	=IF(N(B8)=0,"",B8-C8)	=IF(N(B8)=0,"",C8/B8)
-Sugar (g)		=SUMIFS('Food Log'!L:L,'Food Log'!A:A,$B$1)	=IF(N(B9)=0,"",B9-C9)	=IF(N(B9)=0,"",C9/B9)
-Sodium (mg)	2300	=SUMIFS('Food Log'!M:M,'Food Log'!A:A,$B$1)	=IF(N(B10)=0,"",B10-C10)	=IF(N(B10)=0,"",C10/B10)
+Saturated Fat (g)	20	=SUMIFS('Food Log'!K:K,'Food Log'!A:A,$B$1)	=IF(N(B8)=0,"",B8-C8)	=IF(N(B8)=0,"",C8/B8)
+Fiber (g)	28	=SUMIFS('Food Log'!L:L,'Food Log'!A:A,$B$1)	=IF(N(B9)=0,"",B9-C9)	=IF(N(B9)=0,"",C9/B9)
+Sugar (g)		=SUMIFS('Food Log'!M:M,'Food Log'!A:A,$B$1)	=IF(N(B10)=0,"",B10-C10)	=IF(N(B10)=0,"",C10/B10)
+Sodium (mg)	2300	=SUMIFS('Food Log'!N:N,'Food Log'!A:A,$B$1)	=IF(N(B11)=0,"",B11-C11)	=IF(N(B11)=0,"",C11/B11)
 
-Meal	Calories	Protein (g)	Carbs (g)	Net Carbs (g)	Fat (g)	Fiber (g)	Sugar (g)	Sodium (mg)
-Breakfast	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A13)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A13)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A13)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A13)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A13)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A13)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A13)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A13)
-Lunch	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)
-Dinner	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)
-Snack	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)
+Meal	Calories	Protein (g)	Carbs (g)	Net Carbs (g)	Fat (g)	Saturated Fat (g)	Fiber (g)	Sugar (g)	Sodium (mg)
+Breakfast	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!N:N,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)
+Lunch	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!N:N,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)
+Dinner	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!N:N,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)
+Snack	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A17)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A17)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A17)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A17)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A17)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A17)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A17)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A17)	=SUMIFS('Food Log'!N:N,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A17)
 
 Goal	Target	Eaten	Status	Days met, last 7 full days
-Calories (within 10%)	=B3	=C3	=IF(N(B19)=0,"No goal set",IF(C19<0.9*B19,TEXT(B19-C19,"#,##0")&" to go",IF(C19<=1.1*B19,"On target",TEXT(C19-B19,"#,##0")&" over")))	=IF(N(B19)=0,"",COUNTIFS(Trends!C6:C12,">="&0.9*B19,Trends!C6:C12,"<="&1.1*B19)&" of "&Trends!B2&" logged")
-Protein (at least)	=B4	=C4	=IF(N(B20)=0,"No goal set",IF(C20>=B20,"Goal met",TEXT(ROUNDUP(B20-C20,0),"#,##0")&" g to go"))	=IF(N(B20)=0,"",COUNTIF(Trends!D6:D12,">="&B20)&" of "&Trends!B2&" logged")
-Fiber (at least)	=B8	=C8	=IF(N(B21)=0,"No goal set",IF(C21>=B21,"Goal met",TEXT(ROUNDUP(B21-C21,0),"#,##0")&" g to go"))	=IF(N(B21)=0,"",COUNTIF(Trends!H6:H12,">="&B21)&" of "&Trends!B2&" logged")
+Calories (within 10%)	=B3	=C3	=IF(N(B20)=0,"No goal set",IF(C20<0.9*B20,TEXT(B20-C20,"#,##0")&" to go",IF(C20<=1.1*B20,"On target",TEXT(C20-B20,"#,##0")&" over")))	=IF(N(B20)=0,"",COUNTIFS(Trends!C6:C12,">="&0.9*B20,Trends!C6:C12,"<="&1.1*B20)&" of "&Trends!B2&" logged")
+Protein (at least)	=B4	=C4	=IF(N(B21)=0,"No goal set",IF(C21>=B21,"Goal met",TEXT(ROUNDUP(B21-C21,0),"#,##0")&" g to go"))	=IF(N(B21)=0,"",COUNTIF(Trends!D6:D12,">="&B21)&" of "&Trends!B2&" logged")
+Fiber (at least)	=B9	=C9	=IF(N(B22)=0,"No goal set",IF(C22>=B22,"Goal met",TEXT(ROUNDUP(B22-C22,0),"#,##0")&" g to go"))	=IF(N(B22)=0,"",COUNTIF(Trends!I6:I12,">="&B22)&" of "&Trends!B2&" logged")
+Saturated fat (at most)	=B8	=C8	=IF(N(B23)=0,"No goal set",IF(C23<=B23,TEXT(B23-C23,"0.0")&" g left",TEXT(C23-B23,"0.0")&" g over"))	=IF(N(B23)=0,"",COUNTIFS(Trends!H6:H12,"<="&B23,Trends!B6:B12,">0")&" of "&Trends!B2&" logged")
 
 Tab 3 is named Trends. Put this in cell A1, then copy row 7 down to row 35. It starts with yesterday, so a half-finished today doesn't pull the averages down.
-Average per logged day	Days logged	Calories	Protein (g)	Carbs (g)	Net Carbs (g)	Fat (g)	Fiber (g)	Sugar (g)	Sodium (mg)
-Last 7 full days	=COUNTIF($B$6:$B$12,">0")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",C$6:C$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",D$6:D$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",E$6:E$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",F$6:F$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",G$6:G$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",H$6:H$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",I$6:I$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",J$6:J$12),"")
-Last 30 full days	=COUNTIF($B$6:$B$35,">0")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",C$6:C$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",D$6:D$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",E$6:E$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",F$6:F$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",G$6:G$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",H$6:H$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",I$6:I$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",J$6:J$35),"")
+Average per logged day	Days logged	Calories	Protein (g)	Carbs (g)	Net Carbs (g)	Fat (g)	Saturated Fat (g)	Fiber (g)	Sugar (g)	Sodium (mg)
+Last 7 full days	=COUNTIF($B$6:$B$12,">0")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",C$6:C$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",D$6:D$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",E$6:E$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",F$6:F$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",G$6:G$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",H$6:H$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",I$6:I$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",J$6:J$12),"")	=IFERROR(AVERAGEIF($B$6:$B$12,">0",K$6:K$12),"")
+Last 30 full days	=COUNTIF($B$6:$B$35,">0")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",C$6:C$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",D$6:D$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",E$6:E$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",F$6:F$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",G$6:G$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",H$6:H$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",I$6:I$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",J$6:J$35),"")	=IFERROR(AVERAGEIF($B$6:$B$35,">0",K$6:K$35),"")
 
-Date	Entries	Calories	Protein (g)	Carbs (g)	Net Carbs (g)	Fat (g)	Fiber (g)	Sugar (g)	Sodium (mg)
-=TODAY()-1	=COUNTIFS('Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$A6)
-=A6-1	=COUNTIFS('Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$A7)
+Date	Entries	Calories	Protein (g)	Carbs (g)	Net Carbs (g)	Fat (g)	Saturated Fat (g)	Fiber (g)	Sugar (g)	Sodium (mg)
+=TODAY()-1	=COUNTIFS('Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$A6)	=SUMIFS('Food Log'!N:N,'Food Log'!$A:$A,$A6)
+=A6-1	=COUNTIFS('Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$A7)	=SUMIFS('Food Log'!N:N,'Food Log'!$A:$A,$A7)
 
 Format dates as dates, times as times and the Percent of target column as a percentage. If my spreadsheet uses semicolons in formulas, swap the commas.
 
@@ -78,8 +111,8 @@ LOGGING
 - "My usual breakfast" or "same as yesterday" means copy those rows to the new date.
 - If I correct an entry, fix that row. Don't add a second one.
 - If you can edit my spreadsheet, add rows to the bottom of Food Log and check they saved. Never say something was logged if it wasn't.
-- If you can't, give me the rows as tab-separated text in a code block, in the same fourteen columns. Include the headers only the first time.
-- After logging, reply in one or two short lines: what you logged, its calories, protein and net carbs, and how close today is to my calorie, protein and fiber goals if you can see the totals. Say which numbers were estimates.
+- If you can't, give me the rows as tab-separated text in a code block, in the same fifteen columns. Include the headers only the first time.
+- After logging, reply in one or two short lines: what you logged, its calories, protein and net carbs, and how close today is to my calorie, protein, fiber and saturated fat goals if you can see the totals. Say which numbers were estimates.
 
 WHEN I SEND A PHOTO
 - It can be a plate, a package, a nutrition label, a menu or a receipt. If you can't view images, say so and ask me to describe it.
@@ -95,7 +128,7 @@ WHEN I SEND A PHOTO
 WHEN I ASK ABOUT MY DATA
 - Work only from the rows in my Food Log. If you can't see them, ask me to paste them. Never guess a number.
 - Say which dates you used and how many days had entries. Average over days I logged, not every day, and point out days that look half logged.
-- When I ask how my goals are going, use calories, protein and fiber first: today's status, then how many of the last 7 full days met each one.
+- When I ask how my goals are going, use calories, protein, fiber and saturated fat first: today's status, then how many of the last 7 full days met each one.
 - Point out a pattern only if the rows show it, such as the meal, time of day, weekday or the foods adding the most sodium. If there are too few days to tell, say so.
 
 WHEN I ASK FOR A MEAL PLAN OR IDEAS

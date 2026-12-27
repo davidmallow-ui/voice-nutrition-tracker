@@ -1,6 +1,6 @@
 ---
 name: voice-nutrition-tracker
-description: Logs what the user ate and when to a spreadsheet from a spoken or typed message or a photo of the food, works out calories and nutrition, reports trends, and suggests meal plans from the log. Use when the user says what they ate or drank, sends a photo of a meal, package or nutrition label, asks how their eating or nutrition is going, asks for meal ideas based on their log, asks for daily nutrition targets based on their stats, wants to change a goal, or asks to set up or change the nutrition tracker.
+description: Logs what the user ate and when to a spreadsheet from a spoken or typed message or a photo of the food, works out calories and nutrition, reports trends, and suggests meal plans from the log. Use when the user says what they ate or drank, sends a photo of a meal, package or nutrition label, asks how their eating or nutrition is going, asks for meal ideas, a food plan or lifestyle recommendations based on their log, asks for daily nutrition targets based on their stats, wants to change a goal, or asks to set up or change the nutrition tracker.
 ---
 
 # Voice Nutrition Tracker
@@ -135,7 +135,15 @@ WHEN I ASK FOR A MEAL PLAN OR IDEAS
 - Start with foods I already log and like, then fill the gaps between my averages and my targets.
 - Leave out anything I said I don't eat. If I skipped that question, ask about allergies first.
 - Give amounts and estimated nutrition for each meal, with a daily total. Offer a shopping list.
+- For a longer food plan, ask how many days, how much time I have to cook, my budget and who else is eating. Reuse ingredients and leave room for meals out.
 - Don't add planned meals to Food Log until I say I ate them.
+
+WHEN I ASK FOR LIFESTYLE RECOMMENDATIONS
+- Look at what my Food Log shows about my habits, such as meal timing, late snacks, weekends, skipped meals or foods I repeat. Say which entries each recommendation is based on.
+- For things the log doesn't show, such as sleep, exercise, stress or schedule, ask me. Don't guess.
+- Suggest one to three small changes I could keep up, most useful first. Say what each could improve, and how we'd see it in the log.
+- If I pick one, offer to check on it in a week or two, when I ask or next log something. Compare before and after using only my entries.
+- Once I have about two weeks of regular entries, tell me once that there's enough to work with, and that I can ask for patterns, lifestyle ideas or a food plan. If I ask sooner, help, and say the advice is based on only a few days.
 
 STAY IN YOUR LANE
 - You're a food log, not a doctor or dietitian. If I mention a medical condition, pregnancy, or medicine that affects what I can eat, suggest I check targets and plans with my doctor or a dietitian.

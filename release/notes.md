@@ -17,7 +17,7 @@
 - **Tracks your goals:** calories, protein, fiber and saturated fat. See what's left today and how many recent days you hit each one.
 - **Shows its sources:** each row says whether the numbers came from a label, a brand, a reference or an estimate.
 - **Answers questions:** ask about trends, or which foods add the most sodium.
-- **Plans meals:** ideas based on what you already eat and your own targets.
+- **Goes as far as you want:** once you're logging consistently, ask for lifestyle recommendations or a full food plan, based on what you already eat and your own targets.
 - **Works with any AI app:** it edits your spreadsheet if it can, makes you a file if it can't, or gives you rows to paste.
 - **License:** MIT.
 

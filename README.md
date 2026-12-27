@@ -1,6 +1,6 @@
 # Voice Nutrition Tracker (`voice-nutrition-tracker`)
 
-> Say "two eggs and toast at 7:30", or send a photo of your plate, and your AI app works out the nutrition and logs it in your own spreadsheet. Then ask it about your trends, or for a meal plan based on what you really eat. No barcode scanning, no tapping through menus.
+> Say "two eggs and toast at 7:30", or send a photo of your plate, and your AI app works out the nutrition and logs it in your own spreadsheet. Once the log is a habit, take it as far as you want: ask for trends, lifestyle recommendations, or a food plan based on what you really eat. No barcode scanning, no tapping through menus.
 
 ![The Daily Summary tab, showing nutrients eaten against daily targets, totals for each meal, and progress on calorie, protein, fiber and saturated fat goals](images/daily-summary.png)
 
@@ -139,7 +139,15 @@ WHEN I ASK FOR A MEAL PLAN OR IDEAS
 - Start with foods I already log and like, then fill the gaps between my averages and my targets.
 - Leave out anything I said I don't eat. If I skipped that question, ask about allergies first.
 - Give amounts and estimated nutrition for each meal, with a daily total. Offer a shopping list.
+- For a longer food plan, ask how many days, how much time I have to cook, my budget and who else is eating. Reuse ingredients and leave room for meals out.
 - Don't add planned meals to Food Log until I say I ate them.
+
+WHEN I ASK FOR LIFESTYLE RECOMMENDATIONS
+- Look at what my Food Log shows about my habits, such as meal timing, late snacks, weekends, skipped meals or foods I repeat. Say which entries each recommendation is based on.
+- For things the log doesn't show, such as sleep, exercise, stress or schedule, ask me. Don't guess.
+- Suggest one to three small changes I could keep up, most useful first. Say what each could improve, and how we'd see it in the log.
+- If I pick one, offer to check on it in a week or two, when I ask or next log something. Compare before and after using only my entries.
+- Once I have about two weeks of regular entries, tell me once that there's enough to work with, and that I can ask for patterns, lifestyle ideas or a food plan. If I ask sooner, help, and say the advice is based on only a few days.
 
 STAY IN YOUR LANE
 - You're a food log, not a doctor or dietitian. If I mention a medical condition, pregnancy, or medicine that affects what I can eat, suggest I check targets and plans with my doctor or a dietitian.
@@ -191,6 +199,17 @@ Tap the microphone in your AI app or on your phone's keyboard, and talk. Or send
 | *"Plan three dinners that get me closer to my fiber target"* | Ideas built from foods you already eat |
 
 **For better photo entries:** take the picture before you eat, get the whole plate in, and mention what the camera can't see, such as *"cooked in butter"* or *"dressing on the side"*.
+
+## Take It as Far as You Want
+
+Logging is just the start. After a couple of weeks of regular entries, your AI app has real information about how you eat, so ask it for more:
+
+- **Food plans:** *"Make me a five-day food plan from meals I already like, with a shopping list"*
+- **Lifestyle recommendations:** *"What small changes would help me most, based on my log?"*
+- **Patterns:** *"What's different about the days I hit my protein goal?"*
+- **Check-ins:** *"I moved dinner earlier two weeks ago. Did anything change?"*
+
+The more consistently you log, the more useful the answers. It's told to say which entries a recommendation is based on, and to ask about things the log can't show, such as sleep, exercise or your schedule.
 
 ## Why I Built This
 

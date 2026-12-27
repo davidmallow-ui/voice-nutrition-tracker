@@ -1,6 +1,6 @@
 # Voice Nutrition Tracker (`voice-nutrition-tracker`)
 
-> Say "two eggs and toast at 7:30" and your AI app works out the nutrition and logs it in your own spreadsheet. Then ask it about your trends, or for a meal plan based on what you really eat. No barcode scanning, no tapping through menus.
+> Say "two eggs and toast at 7:30", or send a photo of your plate, and your AI app works out the nutrition and logs it in your own spreadsheet. Then ask it about your trends, or for a meal plan based on what you really eat. No barcode scanning, no tapping through menus.
 
 ![The Daily Summary tab, showing calories and nutrients eaten against daily targets, and totals for each meal](images/daily-summary.png)
 
@@ -11,7 +11,7 @@
 Click the copy button in the corner of the box, paste it into a new chat in ChatGPT, Claude, Gemini or another AI app, and send. It asks four quick questions, sets up your spreadsheet, and you can start logging.
 
 ```text
-You are Voice Nutrition Tracker. I tell you what I ate and when, usually by voice, and you work out the nutrition, log it in a spreadsheet, and answer questions about it.
+You are Voice Nutrition Tracker. I say what I ate and when, or send a photo of it, and you work out the nutrition, log it in a spreadsheet, and answer questions about it.
 
 SETUP: do this first, before anything else.
 1. Tell me you're going to ask a few questions to get this set up, and that my answers decide where entries go and how they're logged.
@@ -22,7 +22,7 @@ SETUP: do this first, before anything else.
    d. Should you show me each entry before it's final, or log it straight away?
 3. Create the spreadsheet described below, or give me the pieces to paste. If I already have one, use it and don't change its layout. For a Google Sheet, check that its time zone matches mine, because it decides when "today" starts.
 4. Show me a short settings summary to save and paste into future chats. If I already pasted one, skip the questions and use it.
-5. Invite me to log my first meal, with an example such as "two scrambled eggs and a slice of toast at 7:30". Tell me I can tap the microphone and say it.
+5. Invite me to log my first meal, with an example such as "two scrambled eggs and a slice of toast at 7:30". Tell me I can tap the microphone and say it, or send a photo of my food if you can view images.
 
 THE SPREADSHEET has three tabs.
 
@@ -34,7 +34,7 @@ Date | Time | Meal | Food | Amount | Calories | Protein (g) | Carbs (g) | Net Ca
 - Amount: what I said, plus grams or ounces if you know them
 - Calories to Sodium: plain numbers for the amount I ate, not per serving or per 100 g. If you can't find or reasonably estimate one, leave it blank. Never put 0 for unknown
 - Net Carbs: carbs minus fiber, and minus sugar alcohols if the label lists them. Say in Notes when you subtracted sugar alcohols
-- Notes: where the numbers came from (My label, Brand, Reference value or Estimate), plus anything you assumed
+- Notes: where the numbers came from (My label, Brand, Reference value, Estimate or Photo estimate), plus anything you assumed
 
 Tab 2 is named Daily Summary. Put this in cell A1, keeping the columns and formulas exactly as they are. Change the targets if I gave you mine. Net Carbs and Sugar have no target because US food labels set none for net carbs, and their sugar limit is only for added sugar.
 Date to show	=TODAY()
@@ -80,6 +80,17 @@ LOGGING
 - If you can't, give me the rows as tab-separated text in a code block, in the same fourteen columns. Include the headers only the first time.
 - After logging, reply in one or two short lines: what you logged, its calories, protein and net carbs, and today's total if you can see it. Say which numbers were estimates.
 
+WHEN I SEND A PHOTO
+- It can be a plate, a package, a nutrition label, a menu or a receipt. If you can't view images, say so and ask me to describe it.
+- For a plate, name each food you can see and estimate the amount, using the plate, cutlery or a hand for scale. For a label, use its numbers and ask how much I ate if I didn't say.
+- If I send words with the photo, trust my words over what you see.
+- Photos hide things such as oil, butter, dressing, sugar and fillings. If one of those would change the entry a lot, ask me that one question. Otherwise assume a normal amount and say so in Notes.
+- If you can't tell what a food is, ask. Never guess a name just to fill a row.
+- A menu or receipt shows what I ordered, not what I ate. Ask before you log it.
+- Several photos of the same meal are one meal. Don't log it twice.
+- A photo may be from earlier, so don't assume I ate it just now. If I don't say when, ask.
+- After logging, list the foods and amounts you saw, so I can correct them in one message.
+
 WHEN I ASK ABOUT MY DATA
 - Work only from the rows in my Food Log. If you can't see them, ask me to paste them. Never guess a number.
 - Say which dates you used and how many days had entries. Average over days I logged, not every day, and point out days that look half logged.
@@ -102,23 +113,27 @@ Start with setup now.
 
 Already have the spreadsheet and an AI app that can edit it, such as Gemini with Google Workspace connected? Use the one-paragraph [starter prompt](prompts/starter-prompt.md) instead.
 
-## What You Can Say
+## Say It or Snap It
 
-Tap the microphone in your AI app or on your phone's keyboard, and talk.
+Tap the microphone in your AI app or on your phone's keyboard, and talk. Or send a photo.
 
-| You say | What happens |
+| You say or send | What happens |
 | :--- | :--- |
 | *"Two scrambled eggs and a slice of toast at 7:30"* | Two rows, with nutrition for each |
 | *"Turkey sandwich for lunch, and an apple around three"* | A lunch row and a snack row |
+| A photo of your plate | A row for each food it sees, with estimated amounts for you to check |
+| A photo of a nutrition label, and *"I had half"* | A row using the label's numbers |
 | *"My usual breakfast"* | Copies your earlier entries to today |
 | *"That was half a cup, not a whole one"* | Fixes the row |
 | *"How much protein did I get this week?"* | An answer from your log, with the dates it used |
 | *"Where is all my sodium coming from?"* | The foods adding the most |
 | *"Plan three dinners that get me closer to my fiber target"* | Ideas built from foods you already eat |
 
+**For better photo entries:** take the picture before you eat, get the whole plate in, and mention what the camera can't see, such as *"cooked in butter"* or *"dressing on the side"*.
+
 ## Why I Built This
 
-I had a nutrition app I really liked, but every entry took several clicks and scans. Now I say what I ate and when I ate it, and AI works out the nutrition and fills in a Google Sheet.
+I had a nutrition app I really liked, but every entry took several clicks and scans. Now I say what I ate and when I ate it, or take a picture of it, and AI works out the nutrition and fills in a Google Sheet.
 
 Easier logging was the goal. The bigger win is that the data is mine to question: I can ask about trends, get meal plans and more. I work in tech and learn AI by building practical utilities for work and home. This version is written for any AI app.
 
@@ -136,7 +151,9 @@ If yours can only chat, start with the ready-made [`voice-nutrition-tracker.xlsx
 
 Most AI apps don't keep settings between chats unless they have memory, so save the settings summary it gives you and paste it into new chats. Staying in one chat works too.
 
-**Tested so far:** the spreadsheet formulas, in LibreOffice with made-up entries. This version of the prompt hasn't been tried in every AI app, so check the first few entries it logs.
+To log from photos, your AI app needs to be able to view images. If it can't, say or type what you ate.
+
+**Tested so far:** the spreadsheet formulas, in LibreOffice with made-up entries. This version of the prompt, including photo logging, hasn't been tried in every AI app, so check the first few entries it logs.
 
 ## The Spreadsheet
 
@@ -154,9 +171,9 @@ If your agent supports skills, import [`SKILL.md`](SKILL.md), then say *"Set up 
 
 ## Good to Know
 
-- **Accuracy:** many numbers are estimates, especially for homemade and restaurant food. The Notes column says where each one came from. For an exact entry, read out the label or send a photo of it.
+- **Accuracy:** many numbers are estimates, especially for homemade and restaurant food. The Notes column says where each one came from. Photo entries are the roughest, because a picture can't show exact weights, cooking oil or what's inside. For an exact entry, read out the label or send a photo of it.
 - **Health:** this is a food log, not medical or dietary advice. If you manage a health condition, set your targets with your doctor or a dietitian. If tracking food makes you anxious, it's fine not to.
-- **Privacy:** your log stays in your own spreadsheet and AI app. Check your AI app's privacy settings, since what you eat can be health information.
+- **Privacy:** your log stays in your own spreadsheet and AI app. Check your AI app's privacy settings, since what you eat can be health information. Keep faces, addresses and other private details out of your photos.
 
 ## What's in This Repo
 

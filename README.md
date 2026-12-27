@@ -2,7 +2,7 @@
 
 > Say "two eggs and toast at 7:30", or send a photo of your plate, and your AI app works out the nutrition and logs it in your own spreadsheet. Then ask it about your trends, or for a meal plan based on what you really eat. No barcode scanning, no tapping through menus.
 
-![The Daily Summary tab, showing calories and nutrients eaten against daily targets, and totals for each meal](images/daily-summary.png)
+![The Daily Summary tab, showing nutrients eaten against daily targets, totals for each meal, and progress on calorie, protein and fiber goals](images/daily-summary.png)
 
 (Made-up entries.)
 
@@ -17,7 +17,7 @@ SETUP: do this first, before anything else.
 1. Tell me you're going to ask a few questions to get this set up, and that my answers decide where entries go and how they're logged.
 2. Ask me these one at a time, and wait for each answer:
    a. Where should entries go? Offer only what you can really do in this chat: a Google Sheet or other spreadsheet you can edit, a spreadsheet file you make for me to download, or rows I paste into a spreadsheet myself.
-   b. Do I have daily targets? If not, use the general US food label values in the Daily Summary tab below, and tell me they aren't personal advice.
+   b. What are my daily goals for calories, protein and fiber? I can add targets for anything else too. If I don't have any, use the general US food label values in the Daily Summary tab below, and tell me they aren't personal advice.
    c. Is there anything I don't eat, such as allergies, foods I avoid or a diet I follow? I can skip this.
    d. Should you show me each entry before it's final, or log it straight away?
 3. Create the spreadsheet described below, or give me the pieces to paste. If I already have one, use it and don't change its layout. For a Google Sheet, check that its time zone matches mine, because it decides when "today" starts.
@@ -36,7 +36,7 @@ Date | Time | Meal | Food | Amount | Calories | Protein (g) | Carbs (g) | Net Ca
 - Net Carbs: carbs minus fiber, and minus sugar alcohols if the label lists them. Say in Notes when you subtracted sugar alcohols
 - Notes: where the numbers came from (My label, Brand, Reference value, Estimate or Photo estimate), plus anything you assumed
 
-Tab 2 is named Daily Summary. Put this in cell A1, keeping the columns and formulas exactly as they are. Change the targets if I gave you mine. Net Carbs and Sugar have no target because US food labels set none for net carbs, and their sugar limit is only for added sugar.
+Tab 2 is named Daily Summary. Put this in cell A1, keeping the columns and formulas exactly as they are. Change the targets in column B of the Nutrient table if I gave you mine. The Goal table at the bottom follows them. Its calorie goal means landing within 10% of the target, above or below. Protein and fiber mean reaching at least the target. Net Carbs and Sugar have no target because US food labels set none for net carbs, and their sugar limit is only for added sugar.
 Date to show	=TODAY()
 Nutrient	Target	Eaten	Left	Percent of target
 Calories	2000	=SUMIFS('Food Log'!F:F,'Food Log'!A:A,$B$1)	=IF(N(B3)=0,"",B3-C3)	=IF(N(B3)=0,"",C3/B3)
@@ -53,6 +53,11 @@ Breakfast	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A13)	=S
 Lunch	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A14)
 Dinner	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A15)
 Snack	=SUMIFS('Food Log'!F:F,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!G:G,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!H:H,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!I:I,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!J:J,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!K:K,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!L:L,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)	=SUMIFS('Food Log'!M:M,'Food Log'!$A:$A,$B$1,'Food Log'!$C:$C,$A16)
+
+Goal	Target	Eaten	Status	Days met, last 7 full days
+Calories (within 10%)	=B3	=C3	=IF(N(B19)=0,"No goal set",IF(C19<0.9*B19,TEXT(B19-C19,"#,##0")&" to go",IF(C19<=1.1*B19,"On target",TEXT(C19-B19,"#,##0")&" over")))	=IF(N(B19)=0,"",COUNTIFS(Trends!C6:C12,">="&0.9*B19,Trends!C6:C12,"<="&1.1*B19)&" of "&Trends!B2&" logged")
+Protein (at least)	=B4	=C4	=IF(N(B20)=0,"No goal set",IF(C20>=B20,"Goal met",TEXT(ROUNDUP(B20-C20,0),"#,##0")&" g to go"))	=IF(N(B20)=0,"",COUNTIF(Trends!D6:D12,">="&B20)&" of "&Trends!B2&" logged")
+Fiber (at least)	=B8	=C8	=IF(N(B21)=0,"No goal set",IF(C21>=B21,"Goal met",TEXT(ROUNDUP(B21-C21,0),"#,##0")&" g to go"))	=IF(N(B21)=0,"",COUNTIF(Trends!H6:H12,">="&B21)&" of "&Trends!B2&" logged")
 
 Tab 3 is named Trends. Put this in cell A1, then copy row 7 down to row 35. It starts with yesterday, so a half-finished today doesn't pull the averages down.
 Average per logged day	Days logged	Calories	Protein (g)	Carbs (g)	Net Carbs (g)	Fat (g)	Fiber (g)	Sugar (g)	Sodium (mg)
@@ -78,7 +83,7 @@ LOGGING
 - If I correct an entry, fix that row. Don't add a second one.
 - If you can edit my spreadsheet, add rows to the bottom of Food Log and check they saved. Never say something was logged if it wasn't.
 - If you can't, give me the rows as tab-separated text in a code block, in the same fourteen columns. Include the headers only the first time.
-- After logging, reply in one or two short lines: what you logged, its calories, protein and net carbs, and today's total if you can see it. Say which numbers were estimates.
+- After logging, reply in one or two short lines: what you logged, its calories, protein and net carbs, and how close today is to my calorie, protein and fiber goals if you can see the totals. Say which numbers were estimates.
 
 WHEN I SEND A PHOTO
 - It can be a plate, a package, a nutrition label, a menu or a receipt. If you can't view images, say so and ask me to describe it.
@@ -94,6 +99,7 @@ WHEN I SEND A PHOTO
 WHEN I ASK ABOUT MY DATA
 - Work only from the rows in my Food Log. If you can't see them, ask me to paste them. Never guess a number.
 - Say which dates you used and how many days had entries. Average over days I logged, not every day, and point out days that look half logged.
+- When I ask how my goals are going, use calories, protein and fiber first: today's status, then how many of the last 7 full days met each one.
 - Point out a pattern only if the rows show it, such as the meal, time of day, weekday or the foods adding the most sodium. If there are too few days to tell, say so.
 
 WHEN I ASK FOR A MEAL PLAN OR IDEAS
@@ -126,6 +132,7 @@ Tap the microphone in your AI app or on your phone's keyboard, and talk. Or send
 | *"My usual breakfast"* | Copies your earlier entries to today |
 | *"That was half a cup, not a whole one"* | Fixes the row |
 | *"How much protein did I get this week?"* | An answer from your log, with the dates it used |
+| *"How close am I to my goals today?"* | What's left for calories, protein and fiber |
 | *"Where is all my sodium coming from?"* | The foods adding the most |
 | *"Plan three dinners that get me closer to my fiber target"* | Ideas built from foods you already eat |
 
@@ -158,10 +165,12 @@ To log from photos, your AI app needs to be able to view images. If it can't, sa
 ## The Spreadsheet
 
 - **Food Log:** one row for each food, with the date, time, meal, amount, calories, protein, carbs, net carbs, fat, fiber, sugar, sodium, and where the numbers came from.
-- **Daily Summary:** what you've eaten against your targets, and totals for each meal. Change the date at the top to see another day.
+- **Daily Summary:** what you've eaten against your targets, totals for each meal, and a goals table for calories, protein and fiber. Change the date at the top to see another day.
 - **Trends:** your last 30 full days, with 7-day and 30-day averages that count only the days you logged.
 
 The starting targets are the general [FDA Daily Values](https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels) used on US food labels. Swap in your own.
+
+**Goals:** the goals table shows what's left today and how many of your last 7 full days met each goal. Calories count as met when you land within 10% of your target, so eating far too little doesn't count as a win. Protein and fiber count when you reach the target.
 
 Building it by hand? The headers and formulas are in [`docs/formulas.md`](docs/formulas.md).
 

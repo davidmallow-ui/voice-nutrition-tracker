@@ -12,6 +12,7 @@
 
 - **Fast to log:** talk or take a picture instead of scanning barcodes and tapping through menus.
 - **Reads photos:** plates, packages and nutrition labels, if your AI app can view images. Amounts from a plate photo are rough estimates, so it lists what it saw for you to correct.
+- **Tracks your goals:** set calories, protein and fiber, and see what's left today and how many recent days you hit each one.
 - **Shows its sources:** each row says whether the numbers came from a label, a brand, a reference or an estimate.
 - **Answers questions:** ask about trends, or which foods add the most sodium.
 - **Plans meals:** ideas based on what you already eat and your own targets.

@@ -8,7 +8,7 @@
 
 ### What It Does
 
-**Voice Nutrition Tracker** keeps your food log. Say "two eggs and toast at 7:30" and it works out the nutrition and adds the rows.
+**Voice Nutrition Tracker** keeps your food log. Say "two eggs and toast at 7:30" and it works out calories, protein, net carbs and more, and adds the rows.
 
 - **Fast to log:** talk instead of scanning barcodes and tapping through menus.
 - **Shows its sources:** each row says whether the numbers came from a label, a brand, a reference or an estimate.
@@ -23,6 +23,8 @@ The spreadsheet formulas were tested in LibreOffice with made-up entries. This v
 
 - `voice-nutrition-tracker.xlsx`: a ready-made spreadsheet, for AI apps that can only chat
 - `SKILL.md`: the same instructions as an installable skill
+- `prompts/starter-prompt.md`: a short version, for AI apps that can edit your spreadsheet
+- `docs/formulas.md`: headers and formulas, to build the sheet by hand
 - `README.md` and `LICENSE`
 
 Built with the help of AI.

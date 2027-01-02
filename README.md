@@ -251,6 +251,22 @@ Building it by hand? The headers and formulas are in [`docs/formulas.md`](docs/f
 
 If your agent supports skills, import [`SKILL.md`](SKILL.md), then say *"Set up Voice Nutrition Tracker."* It has the same instructions as the prompt.
 
+## See Your Macros on Android (Optional)
+
+A home screen widget that shows calories left, protein, carbs and fat at a glance. Bigger sizes, or scrolling, add fiber, sugar, saturated fat, sodium and each meal. It only reads your sheet, so you keep logging by voice or photo.
+
+![The widget in its small and wide sizes, showing calories left and bars for protein, carbs and fat](images/android-widget.png)
+
+(Made-up numbers, drawn in a preview.)
+
+**You need:** the Claude app on Android 12 or later, a Claude plan that includes widgets (Pro, Max or Ultra, in beta), Google Sheets connected in Claude, and this tracker as a Google Sheet.
+
+1. Download [`widget/widget.js`](widget/widget.js) and [`widget/widget.json`](widget/widget.json).
+2. In a new chat in the Claude app, attach both files and say: *"Make this Android widget for my nutrition tracker. My spreadsheet ID is ..."* The ID is the long part of the sheet's address between `/d/` and `/edit`.
+3. Add the widget to your home screen.
+
+The widget expects the Daily Summary tab laid out as in [this spreadsheet](voice-nutrition-tracker.xlsx). It has been checked in previews with made-up numbers, not yet installed from these files.
+
 ## Good to Know
 
 - **Accuracy:** many numbers are estimates, especially for homemade and restaurant food. The Notes column says where each one came from. Photo entries are the roughest, because a picture can't show exact weights, cooking oil or what's inside. For an exact entry, read out the label or send a photo of it.
@@ -263,6 +279,7 @@ If your agent supports skills, import [`SKILL.md`](SKILL.md), then say *"Set up 
 - `SKILL.md`: the full prompt as an installable skill
 - `prompts/starter-prompt.md`: the short prompt
 - `docs/formulas.md`: headers and formulas
+- `widget/`: the optional Android widget
 
 ## Built with AI
 

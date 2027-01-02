@@ -1,0 +1,37 @@
+{
+ "harness": "2.0",
+ "platform": "android",
+ "name": "Macros today",
+ "prompt": "Show the macros from my Voice Nutrition Tracker sheet at a glance, without logging food.",
+ "look": {
+  "level": 2,
+  "style": "Macro levels",
+  "move": "bars",
+  "idea": "Calories left and each macro against target",
+  "hero": "calories left",
+  "archetype": "level",
+  "palette": "light blue",
+  "type": "default, 13 rows, bold hero"
+ },
+ "hosts": [
+  "docs.google.com"
+ ],
+ "connector": {
+  "name": "Google Sheets",
+  "tools": [
+   "get_values"
+  ]
+ },
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "inferred",
+   "minutes": 30
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
